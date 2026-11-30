@@ -6,16 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Disney Trip">
-<meta name="theme-color" content="#534AB7">
+<meta name="theme-color" content="#1c2b4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <title>Disney Countdown</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root {
-    --purple: #534AB7;
-    --purple-light: #EEEDFE;
-    --purple-dark: #3C3489;
-    --purple-mid: #7F77DD;
-    --purple-pale: #AFA9EC;
+    --purple: #1c2b4f;        /* midnight navy */
+    --purple-light: #e6edf7;  /* frost */
+    --purple-dark: #121d38;   /* deep night */
+    --purple-mid: #7fb2d9;    /* ice blue */
+    --purple-pale: #b9cde6;   /* pale moonlight */
+    --berry: #e2b955;         /* star gold */
+    --gold: #e2b955;
     --teal: #1D9E75;
     --teal-light: #E1F5EE;
     --teal-mid: #9FE1CB;
@@ -32,12 +37,12 @@
     --blue-dark: #0C447C;
     --green-light: #EAF3DE;
     --green-dark: #27500A;
-    --bg: #f5f4fb;
+    --bg: #eef1f7;
     --card: #ffffff;
     --text: #1a1a2e;
     --text-secondary: #5a5a7a;
     --text-hint: #9090b0;
-    --border: rgba(83,74,183,0.12);
+    --border: rgba(28,43,79,0.14);
     --safe-top: env(safe-area-inset-top, 44px);
     --safe-bottom: env(safe-area-inset-bottom, 20px);
   }
@@ -54,22 +59,56 @@
 
   /* Header */
   .header {
-    background: var(--purple);
-    padding: var(--safe-top) 1rem 1.1rem;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 12%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 46% 30%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 16%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 26%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 90% 10%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 48%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 95% 44%, #fff 50%, transparent 51%),
+      radial-gradient(ellipse at 50% 115%, #34548f 0%, #1c2b4f 55%, #121d38 100%);
+    padding: var(--safe-top) 1rem 2.1rem;
     flex-shrink: 0;
   }
+  .header > *:not(.snow):not(.drift) { position: relative; z-index: 2; }
+  .drift {
+    position: absolute; left: 0; right: 0; bottom: -1px;
+    width: 100%; height: 26px;
+    fill: var(--bg);
+    z-index: 1;
+    opacity: 1;
+  }
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .snow span {
+    position: absolute; top: -10px;
+    border-radius: 50%;
+    background: #fff;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+    animation-direction: normal, alternate;
+  }
+  @keyframes fall { to { transform: translateY(420px); } }
+  @keyframes sway { from { margin-left: -10px; } to { margin-left: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
   .header-top {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 1rem;
-    padding-top: 6px;
+    padding-top: 10px;
   }
-  .header-title { font-size: 16px; font-weight: 600; color: var(--purple-light); }
+  .header-title { font-family: 'Cinzel', Georgia, serif; font-size: 21px; font-weight: 700; color: #fdf6e3; line-height: 1.15; letter-spacing: 0.01em; }
+  .header-sub { color: var(--purple-pale) !important; }
   .header-sub { font-size: 12px; color: var(--purple-pale); margin-top: 1px; }
   .countdown-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
   .cd-unit {
-    background: rgba(255,255,255,0.13);
+    background: rgba(255,253,248,0.12);
+    border: 1px solid rgba(255,253,248,0.18);
     border-radius: 12px;
     padding: 10px 4px;
     text-align: center;
@@ -78,7 +117,7 @@
   .cd-lbl { font-size: 10px; color: var(--purple-pale); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
   .prog-wrap { margin-top: 10px; }
   .prog-bg { background: rgba(255,255,255,0.18); border-radius: 999px; height: 5px; overflow: hidden; }
-  .prog-fill { height: 100%; border-radius: 999px; background: var(--teal-mid); transition: width 1s linear; }
+  .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7fb2d9, #e2b955); box-shadow: 0 0 8px rgba(226,185,85,0.6); transition: width 1s linear; }
   .prog-lbl { font-size: 11px; color: var(--purple-pale); margin-top: 4px; text-align: right; }
 
   /* Tabs */
@@ -101,7 +140,7 @@
     border-bottom: 2.5px solid transparent;
     transition: color 0.15s, border-color 0.15s;
   }
-  .tab.active { color: var(--purple); border-bottom-color: var(--purple); }
+  .tab.active { color: var(--purple); border-bottom-color: var(--gold); }
 
   /* Scroll area */
   .scroll-area {
@@ -240,59 +279,60 @@
 <body>
 
 <div class="header">
+  <div class="snow" aria-hidden="true"></div>
   <div class="header-top">
     <svg width="44" height="44" viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
       <!-- Outer left tower -->
-      <rect x="2" y="52" width="12" height="34" fill="#C8C3F0"/>
-      <polygon points="2,52 8,36 14,52" fill="#A09AE8"/>
-      <rect x="5" y="58" width="4" height="6" rx="1" fill="#7B74D4"/>
+      <rect x="2" y="52" width="12" height="34" fill="#dfe9ef"/>
+      <polygon points="2,52 8,36 14,52" fill="#7fb2d9"/>
+      <rect x="5" y="58" width="4" height="6" rx="1" fill="#34548f"/>
       <!-- Inner left tower -->
-      <rect x="14" y="44" width="13" height="42" fill="#D4D0F5"/>
-      <polygon points="14,44 20.5,26 27,44" fill="#B0ABE9"/>
-      <rect x="17" y="50" width="5" height="7" rx="1" fill="#7B74D4"/>
+      <rect x="14" y="44" width="13" height="42" fill="#eef4f7"/>
+      <polygon points="14,44 20.5,26 27,44" fill="#7fb2d9"/>
+      <rect x="17" y="50" width="5" height="7" rx="1" fill="#34548f"/>
       <!-- Center main tower -->
-      <rect x="27" y="36" width="26" height="50" fill="#E2DFF8"/>
+      <rect x="27" y="36" width="26" height="50" fill="#fffdf8"/>
       <!-- Center spire -->
-      <polygon points="40,2 33,36 47,36" fill="#8F88DC"/>
+      <polygon points="40,2 33,36 47,36" fill="#7fb2d9"/>
       <!-- Spire flag -->
       <line x1="40" y1="2" x2="40" y2="14" stroke="#FAC775" stroke-width="1.5"/>
       <polygon points="40,5 47,9 40,13" fill="#FAC775"/>
       <!-- Gold star at spire top -->
       <circle cx="40" cy="2" r="2" fill="#FAC775"/>
       <!-- Side spires on center -->
-      <polygon points="30,24 27,36 33,36" fill="#7B74D4"/>
-      <polygon points="50,24 47,36 53,36" fill="#7B74D4"/>
+      <polygon points="30,24 27,36 33,36" fill="#34548f"/>
+      <polygon points="50,24 47,36 53,36" fill="#34548f"/>
       <circle cx="30" cy="23" r="1.5" fill="#FAC775"/>
       <circle cx="50" cy="23" r="1.5" fill="#FAC775"/>
       <!-- Center arch door -->
-      <rect x="35" y="68" width="10" height="18" rx="4" fill="#5A51B0"/>
+      <rect x="35" y="68" width="10" height="18" rx="4" fill="#121d38"/>
       <!-- Center windows -->
-      <rect x="34" y="44" width="6" height="8" rx="2" fill="#AFA9EC"/>
-      <rect x="40" y="44" width="6" height="8" rx="2" fill="#AFA9EC"/>
-      <rect x="34" y="56" width="6" height="7" rx="2" fill="#AFA9EC"/>
-      <rect x="40" y="56" width="6" height="7" rx="2" fill="#AFA9EC"/>
+      <rect x="34" y="44" width="6" height="8" rx="2" fill="#ffe9a8"/>
+      <rect x="40" y="44" width="6" height="8" rx="2" fill="#ffe9a8"/>
+      <rect x="34" y="56" width="6" height="7" rx="2" fill="#ffe9a8"/>
+      <rect x="40" y="56" width="6" height="7" rx="2" fill="#ffe9a8"/>
       <!-- Inner right tower -->
-      <rect x="53" y="44" width="13" height="42" fill="#D4D0F5"/>
-      <polygon points="53,44 59.5,26 66,44" fill="#B0ABE9"/>
-      <rect x="56" y="50" width="5" height="7" rx="1" fill="#7B74D4"/>
+      <rect x="53" y="44" width="13" height="42" fill="#eef4f7"/>
+      <polygon points="53,44 59.5,26 66,44" fill="#7fb2d9"/>
+      <rect x="56" y="50" width="5" height="7" rx="1" fill="#34548f"/>
       <!-- Outer right tower -->
-      <rect x="66" y="52" width="12" height="34" fill="#C8C3F0"/>
-      <polygon points="66,52 72,36 78,52" fill="#A09AE8"/>
-      <rect x="69" y="58" width="4" height="6" rx="1" fill="#7B74D4"/>
+      <rect x="66" y="52" width="12" height="34" fill="#dfe9ef"/>
+      <polygon points="66,52 72,36 78,52" fill="#7fb2d9"/>
+      <rect x="69" y="58" width="4" height="6" rx="1" fill="#34548f"/>
       <!-- Battlements on outer towers -->
-      <rect x="2" y="49" width="3" height="4" fill="#AFA9EC"/>
-      <rect x="7" y="49" width="3" height="4" fill="#AFA9EC"/>
-      <rect x="66" y="49" width="3" height="4" fill="#AFA9EC"/>
-      <rect x="71" y="49" width="3" height="4" fill="#AFA9EC"/>
+      <rect x="2" y="49" width="3" height="4" fill="#ffe9a8"/>
+      <rect x="7" y="49" width="3" height="4" fill="#ffe9a8"/>
+      <rect x="66" y="49" width="3" height="4" fill="#ffe9a8"/>
+      <rect x="71" y="49" width="3" height="4" fill="#ffe9a8"/>
       <!-- Battlements on inner towers -->
-      <rect x="14" y="41" width="3" height="4" fill="#C8C3F0"/>
-      <rect x="19" y="41" width="3" height="4" fill="#C8C3F0"/>
-      <rect x="53" y="41" width="3" height="4" fill="#C8C3F0"/>
-      <rect x="58" y="41" width="3" height="4" fill="#C8C3F0"/>
+      <rect x="14" y="41" width="3" height="4" fill="#dfe9ef"/>
+      <rect x="19" y="41" width="3" height="4" fill="#dfe9ef"/>
+      <rect x="53" y="41" width="3" height="4" fill="#dfe9ef"/>
+      <rect x="58" y="41" width="3" height="4" fill="#dfe9ef"/>
     </svg>
     <div>
-      <div class="header-title">Disney countdown</div>
-      <div class="header-sub">December 27, 2026 — the magic awaits</div>
+      <div class="header-title">Disney Christmas countdown</div>
+      <div class="header-sub">December 27, 2026 — the holiday magic awaits</div>
     </div>
   </div>
   <div class="countdown-row">
@@ -305,6 +345,7 @@
     <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
     <div class="prog-lbl" id="prog-lbl"></div>
   </div>
+  <svg class="drift" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,22 C90,4 170,36 270,20 C370,4 440,34 550,22 C660,10 730,38 840,22 C950,6 1030,34 1120,18 C1160,12 1185,16 1200,18 L1200,40 L0,40 Z"/></svg>
 </div>
 
 <div class="tabs">
@@ -361,6 +402,22 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
+// Snowfall in the header (skipped if the device asks for reduced motion)
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const snow = document.querySelector('.header .snow');
+  for (let i = 0; i < 28; i++) {
+    const f = document.createElement('span');
+    const size = 2 + Math.random() * 4;
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.width = f.style.height = size + 'px';
+    f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    f.style.animationDuration = (7 + Math.random() * 9) + 's, ' + (2.5 + Math.random() * 3) + 's';
+    f.style.animationDelay = (-Math.random() * 16) + 's, ' + (-Math.random() * 4) + 's';
+    snow.appendChild(f);
+  }
+})();
+
 function switchTab(idx, el) {
   document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i === idx));
   document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i === idx));
@@ -369,18 +426,31 @@ function switchTab(idx, el) {
 
 const facts = [
   { badge:'Park history', bc:'background:#EEEDFE;color:#3C3489', title:'The Magic Kingdom opened in 1971', body:'Walt Disney World opened on October 1, 1971, welcoming 10,000 guests on its very first day. Walt Disney himself passed away in 1966 and never saw it completed.', link:'https://disneyworld.disney.go.com/destinations/magic-kingdom/', lt:'Explore Magic Kingdom', hm:'Magic Kingdom — Main Street U.S.A. — Look at the flower beds just outside the Main Street train station. The gardeners plant flowers in a classic three-circle Mickey silhouette, best seen from the train platform above.', hmLink:'https://www.google.com/search?q=hidden+mickey+main+street+flower+beds+magic+kingdom&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Elsa gives Cinderella Castle a frosty makeover every night', body:'During the holiday season, the nightly "Frozen Holiday Surprise" at Magic Kingdom has Elsa cover Cinderella Castle in wintry projections and shimmering lights. It runs every evening, no party ticket needed.', link:'https://disneyworld.disney.go.com/destinations/magic-kingdom/', lt:'Magic Kingdom', hm:'Magic Kingdom — Main Street Christmas tree — The giant tree in Town Square is decorated with ornaments in every shape, and fans love hunting for the Mickey-head baubles tucked among them.', hmLink:'https://www.google.com/search?q=magic+kingdom+christmas+tree+mickey+ornaments&tbm=isch' },
   { badge:'Hidden secret', bc:'background:#E1F5EE;color:#085041', title:'Cinderella Castle hides a secret royal suite', body:'Tucked inside Cinderella Castle is a luxurious royal suite with hand-painted murals and mosaic tile floors. It has never been available to book — guests can only win a stay through Disney sweepstakes promotions.', link:'https://disneyworld.disney.go.com/destinations/magic-kingdom/cinderella-castle/', lt:'Cinderella Castle', hm:'Magic Kingdom — Cinderella Castle mosaic — Inside the castle walkthrough, look for a Mickey silhouette cleverly worked into the golden tile pattern near the bottom left panel of the mosaic murals.', hmLink:'https://www.google.com/search?q=hidden+mickey+cinderella+castle+mosaic+mural&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'The Candlelight Processional has been a Disney World tradition since 1971', body:'The Candlelight Processional — a celebrity narrator retelling the Christmas story with a mass choir and full orchestra — started at Magic Kingdom in Disney World\'s very first holiday season. It moved to EPCOT\'s America Gardens Theatre in 1994 and runs through the Festival of the Holidays.', link:'https://disneyworld.disney.go.com/events-tours/epcot/epcot-international-festival-of-the-holidays/', lt:'Festival of the Holidays', hm:'EPCOT — America Gardens Theatre — Before the Processional starts, look at the holiday wreaths and lanterns framing the stage. Mickey shapes love to hide in Disney holiday decor.', hmLink:'https://www.google.com/search?q=epcot+candlelight+processional+america+gardens+theatre&tbm=isch' },
   { badge:'Ride fact', bc:'background:#FAEEDA;color:#633806', title:'Haunted Mansion officially houses 999 happy haunts', body:'The ride\'s ghosts have been counted at exactly 999 — but there\'s always "room for one more." The continuous OmniMover "doom buggy" system, patented by Disney, has kept guests moving through the mansion since 1971.', link:'https://disneyworld.disney.go.com/attractions/magic-kingdom/haunted-mansion/', lt:'Haunted Mansion', hm:'Magic Kingdom — Haunted Mansion queue — In the outdoor pet cemetery, look for three circular stones near a tombstone that cluster into Mickey\'s head and ears.', hmLink:'https://www.google.com/search?q=hidden+mickey+haunted+mansion+pet+cemetery+tombstone&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'The Grand Floridian builds a life-size gingerbread house', body:'Every holiday season, pastry chefs at Disney\'s Grand Floridian Resort build a walk-up gingerbread house in the lobby — big enough to work as a real shop counter. Guests can even buy gingerbread "shingles" from it.', link:'https://disneyworld.disney.go.com/resorts/grand-floridian-resort-and-spa/', lt:'Grand Floridian Resort', hm:'Grand Floridian — Gingerbread house — Look closely at the candy decorations on the roof and walls. Bakers traditionally sneak Mickey shapes into the trim.', hmLink:'https://www.google.com/search?q=grand+floridian+gingerbread+house+hidden+mickey&tbm=isch' },
   { badge:'Hidden secret', bc:'background:#FAECE7;color:#712B13', title:'Underground tunnels called utilidors hide beneath the Magic Kingdom', body:'The entire Magic Kingdom sits one story above ground level. Disney excavated the earth, built a network of service tunnels called utilidors, then raised the park on top — so cast members can travel between lands completely out of guest sight.', link:'https://disneyworld.disney.go.com/faq/', lt:'Disney World FAQ', hm:'Magic Kingdom — Liberty Square — On the wooden facade of Liberty Tree Tavern, look for three circular knots in the wood grain arranged in a Mickey head-and-ears formation.', hmLink:'https://www.google.com/search?q=hidden+mickey+liberty+tree+tavern+wood+knots&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'The Jungle Cruise turns into the Jingle Cruise', body:'Since 2013, Magic Kingdom\'s Jungle Cruise has gotten a holiday overlay called the Jingle Cruise — the boats get festive new names, the scenes are decorated with presents and lights, and skippers swap in Christmas-themed puns.', link:'https://disneyworld.disney.go.com/attractions/magic-kingdom/jungle-cruise/', lt:'Jungle Cruise', hm:'Magic Kingdom — Jingle Cruise queue — The holiday queue is full of wrapped packages and holiday cards. Look for gifts stacked into a classic three-circle Mickey shape.', hmLink:'https://www.google.com/search?q=jingle+cruise+hidden+mickey+presents&tbm=isch' },
   { badge:'Ride fact', bc:'background:#E6F1FB;color:#0C447C', title:'Space Mountain has been thrilling guests since 1975', body:'Space Mountain was the first major indoor roller coaster at Walt Disney World. The darkness makes it feel faster than it is — the coaster only reaches about 28 mph. Disney patented the innovative ride system when it opened.', link:'https://disneyworld.disney.go.com/attractions/magic-kingdom/space-mountain/', lt:'Space Mountain', hm:'Magic Kingdom — Space Mountain exit — Look at the large planetary mural in the Tomorrowland arcade. Three circular planets in the upper right section are arranged in a Mickey formation.', hmLink:'https://www.google.com/search?q=hidden+mickey+space+mountain+exit+mural+planets&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'The Muppets get festive on Rock \'n\' Roller Coaster', body:'This is the first holiday season for Rock \'n\' Roller Coaster Starring The Muppets — and from November 4 through January 6 it has a holiday overlay. Over in Toy Story Land, Alien Swirling Saucers plays holiday tunes like "Joy to the Swirl."', link:'https://disneyworld.disney.go.com/attractions/hollywood-studios/rock-n-roller-coaster/', lt:'Rock \'n\' Roller Coaster', hm:'Hollywood Studios — Sunset Boulevard — At night, Tower of Terror gets festive holiday projections. Watch the projections for Mickey-shaped ornaments.', hmLink:'https://www.google.com/search?q=rock+n+roller+coaster+muppets+holiday&tbm=isch' },
   { badge:'Park history', bc:'background:#EEEDFE;color:#3C3489', title:'EPCOT was originally designed as a real functioning city', body:'Walt Disney envisioned EPCOT (Experimental Prototype Community of Tomorrow) as a city of 20,000 residents — climate controlled, served by monorails, with no cars allowed. After Walt died, the concept evolved into a theme park that opened in 1982.', link:'https://disneyworld.disney.go.com/destinations/epcot/', lt:'Explore EPCOT', hm:'EPCOT — Spaceship Earth — Near the end of the ride, look for three glowing network nodes on the digital map arranged as a Mickey silhouette as your vehicle tilts back.', hmLink:'https://www.google.com/search?q=hidden+mickey+spaceship+earth+network+nodes&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Snow falls on Main Street — but it isn\'t really snow', body:'During Mickey\'s Very Merry Christmas Party, "snow" drifts down over Main Street, U.S.A. It\'s actually a harmless soap-based foam — Florida doesn\'t do much real snow in December!', link:'https://disneyworld.disney.go.com/destinations/magic-kingdom/', lt:'Magic Kingdom', hm:'Magic Kingdom — Main Street windows — The shop windows on Main Street get holiday displays. Look for Mickey-shaped wreaths and ornaments in the window scenes.', hmLink:'https://www.google.com/search?q=magic+kingdom+main+street+christmas+windows+mickey&tbm=isch' },
   { badge:'Ride fact', bc:'background:#E1F5EE;color:#085041', title:'Tiana\'s Bayou Adventure replaced Splash Mountain in 2024', body:'Reimagined from Splash Mountain, Tiana\'s Bayou Adventure follows Princess Tiana and Louis the alligator through the Louisiana bayou. The five-story plunge at the end remains one of the biggest drops in any Disney attraction.', link:'https://disneyworld.disney.go.com/attractions/magic-kingdom/tianas-bayou-adventure/', lt:'Tiana\'s Bayou Adventure', hm:'Magic Kingdom — Tiana\'s Bayou Adventure queue — Look at the pots and pans hanging on the kitchen wall in the waiting area. Three round pots grouped together form a Mickey silhouette.', hmLink:'https://www.google.com/search?q=hidden+mickey+tiana+bayou+adventure+queue+pots+pans&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Animal Kingdom\'s Merry Menagerie puppets come from a Broadway legend', body:'The life-size winter animal puppets that roam Discovery Island during the Merry Menagerie — polar bears, reindeer, penguins and more — were created by Michael Curry, the puppet designer who helped bring The Lion King to Broadway.', link:'https://disneyworld.disney.go.com/destinations/animal-kingdom/', lt:'Animal Kingdom', hm:'Animal Kingdom — Discovery Island — The holiday decorations here use natural materials. Look for ornaments and wreaths grouped into Mickey silhouettes.', hmLink:'https://www.google.com/search?q=merry+menagerie+animal+kingdom+puppets&tbm=isch' },
   { badge:'Park fact', bc:'background:#FAEEDA;color:#633806', title:'Disney World covers roughly 40 square miles', body:'Walt Disney World spans about 27,000 acres — approximately the size of San Francisco. Only about a third of that land has been developed. The rest is kept as a natural buffer zone, wetlands, and conservation areas.', link:'https://disneyworld.disney.go.com/', lt:'Disney World home', hm:'Magic Kingdom — Pirates of the Caribbean — As your boat floats past the burning town scene, look at the cannonball holes in the right wall. Three holes form a near-perfect Mickey silhouette.', hmLink:'https://www.google.com/search?q=hidden+mickey+pirates+of+caribbean+cannonball+holes&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Santa has a brand-new home at Animal Kingdom this year', body:'For the 2026 holidays, Animal Kingdom opened Santa\'s Holiday Grove near Theater in the Wild — a spot to meet Santa that also serves seasonal treats like the Santa Hat Croissant and a Cookie Butter Milkshake.', link:'https://disneyworld.disney.go.com/destinations/animal-kingdom/', lt:'Animal Kingdom', hm:'Animal Kingdom — Santa\'s Holiday Grove — Look around the decorated trees in the grove. Holiday-themed Mickey ornaments are a Disney decorating staple.', hmLink:'https://www.google.com/search?q=santas+holiday+grove+animal+kingdom&tbm=isch' },
   { badge:'Ride fact', bc:'background:#FAECE7;color:#712B13', title:'Pirates of the Caribbean inspired a billion-dollar film franchise', body:'The ride opened in 1973 and became so beloved it spawned the Pirates of the Caribbean films starting in 2003. Disney then added Jack Sparrow animatronics back into the ride to connect it to the movies.', link:'https://disneyworld.disney.go.com/attractions/magic-kingdom/pirates-of-the-caribbean/', lt:'Pirates of the Caribbean', hm:'Magic Kingdom — Pirates queue — In the dungeon waiting area, examine the chains on the stone wall. Three iron rings mounted together form a Mickey silhouette in the dim torchlight.', hmLink:'https://www.google.com/search?q=hidden+mickey+pirates+caribbean+queue+chains+rings&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'EPCOT\'s World Showcase has holiday storytellers in every country', body:'During the Festival of the Holidays, storytellers around World Showcase share how their countries celebrate — from Père Noël in France to La Befana, the gift-bringing witch of Italy, and Santa himself at The American Adventure.', link:'https://disneyworld.disney.go.com/events-tours/epcot/epcot-international-festival-of-the-holidays/', lt:'Festival of the Holidays', hm:'EPCOT — Germany pavilion — Look at the ornaments on the holiday trees around the plaza. Spot any Mickey-shaped glass ornaments?', hmLink:'https://www.google.com/search?q=epcot+festival+of+the+holidays+storytellers&tbm=isch' },
   { badge:'Park history', bc:'background:#EEEDFE;color:#3C3489', title:'Animal Kingdom opened on Earth Day 1998', body:'Disney\'s Animal Kingdom covers 580 acres, making it the largest Disney theme park in the world. It deliberately opened on Earth Day — April 22, 1998 — and is home to more than 2,000 real animals across 300 species.', link:'https://disneyworld.disney.go.com/destinations/animal-kingdom/', lt:'Explore Animal Kingdom', hm:'Animal Kingdom — Tree of Life — Near the base of the trunk facing Discovery Island, three circular bark knots form a hidden Mickey among the 325 animal carvings on the tree.', hmLink:'https://www.google.com/search?q=hidden+mickey+tree+of+life+animal+kingdom+bark&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Living with the Land is getting a holiday glow', body:'New this season: Living with the Land: Glimmering Greenhouses, a holiday version of EPCOT\'s boat ride through The Land\'s greenhouses, decked out with festive lights. It officially debuted November 27, 2026.', link:'https://disneyworld.disney.go.com/attractions/epcot/living-with-the-land/', lt:'Living with the Land', hm:'EPCOT — The Land greenhouses — Keep an eye on the growing plants and lights. Disney\'s greenhouse team has famously grown Mickey-shaped pumpkins, cucumbers, and more.', hmLink:'https://www.google.com/search?q=living+with+the+land+mickey+shaped+vegetables&tbm=isch' },
   { badge:'Ride fact', bc:'background:#E1F5EE;color:#085041', title:'Expedition Everest sends riders backward in pitch darkness', body:'After the train encounters the Yeti and broken track, it reverses backward in complete darkness before launching forward again. The Yeti animatronic — nicknamed "Disco Yeti" by fans — is one of the largest Audio-Animatronics Disney has ever built. It\'s been stuck in strobe-light mode for years, but Disney announced in 2026 that it plans to bring the Yeti back to life.', link:'https://disneyworld.disney.go.com/attractions/animal-kingdom/expedition-everest/', lt:'Expedition Everest', hm:'Animal Kingdom — Expedition Everest queue — On the large expedition map in the Himalayan museum, three circular compass markers are arranged in a Mickey silhouette.', hmLink:'https://www.google.com/search?q=hidden+mickey+expedition+everest+queue+map+compass&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Disney resorts compete with gingerbread masterpieces', body:'Gingerbread displays are a must-see holiday tradition across the resort hotels. This year, Disney\'s Beach Club built a gingerbread carousel inspired by The Nutcracker, and Animal Kingdom Lodge displays gingerbread animals including a giraffe.', link:'https://disneyworld.disney.go.com/resorts/beach-club-resort/', lt:'Beach Club Resort', hm:'Beach Club — Gingerbread carousel — Look closely at the candy details on the carousel. The pastry teams love hiding Mickey heads in their designs.', hmLink:'https://www.google.com/search?q=beach+club+gingerbread+carousel+2026&tbm=isch' },
   { badge:'Hidden secret', bc:'background:#FAEEDA;color:#633806', title:'Main Street buildings use forced perspective to seem taller', body:'The buildings on Main Street U.S.A. shrink as they rise — the ground floor is about 9/10 scale, the second floor 7/8, and the third roughly 5/8. This optical illusion makes Cinderella Castle at the end appear much taller than its real 189 feet.', link:'https://disneyworld.disney.go.com/destinations/magic-kingdom/main-street-usa/', lt:'Main Street U.S.A.', hm:'Magic Kingdom — Main Street Bakery (Starbucks) — Look up at the tin ceiling tiles inside. Three circular floral medallions on the ceiling form a Mickey head-and-ears pattern.', hmLink:'https://www.google.com/search?q=hidden+mickey+main+street+bakery+starbucks+ceiling+tiles&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Disney Springs has a Christmas Tree Stroll', body:'Each holiday season, Disney Springs fills its walkways with Christmas trees themed to Disney movies and characters, each decorated with ornaments and details from the story. It\'s free to walk — no park ticket needed.', link:'https://www.disneysprings.com/', lt:'Disney Springs', hm:'Disney Springs — Christmas Tree Stroll — Nearly every themed tree hides Mickey somewhere in its ornaments. Try to spot one on every tree!', hmLink:'https://www.google.com/search?q=disney+springs+christmas+tree+stroll+hidden+mickey&tbm=isch' },
   { badge:'Park fact', bc:'background:#FAECE7;color:#712B13', title:'Over 70,000 cast members work at Walt Disney World', body:'Walt Disney World is one of the largest single-site employers in the entire United States. Employees are called "cast members" because Walt Disney believed every worker was performing in the show, whether visible to guests or not.', link:'https://jobs.disneycareers.com/', lt:'Disney Careers', hm:'EPCOT — Test Track queue — Look at the large vehicle blueprint schematics on the digital walls in the design studio. Three circular headlight designs on one blueprint form a hidden Mickey.', hmLink:'https://www.google.com/search?q=hidden+mickey+test+track+queue+blueprint+headlights&tbm=isch' },
+  { badge:'Holiday magic', bc:'background:#fbe3e6;color:#8e1c2d', title:'Hollywood Studios once had millions of dancing lights', body:'From 1995 to 2015, Hollywood Studios hosted the Osborne Family Spectacle of Dancing Lights — millions of lights synced to music on the Streets of America. Today the park\'s big holiday event is Disney Jollywood Nights.', link:'https://disneyworld.disney.go.com/destinations/hollywood-studios/', lt:'Hollywood Studios', hm:'Hollywood Studios — Echo Lake — Gertie the dinosaur gets dressed up for the holidays. Look around her for Mickey-shaped decorations.', hmLink:'https://www.google.com/search?q=osborne+family+spectacle+of+dancing+lights&tbm=isch' },
   { badge:'Ride fact', bc:'background:#E6F1FB;color:#0C447C', title:'Tower of Terror delivers a different ride sequence every time', body:'The Twilight Zone Tower of Terror uses a computer-randomized sequence of drops and rises — no two rides are exactly the same. At the top of the 13-story shaft, riders briefly see a panoramic view of the entire Hollywood Studios park.', link:'https://disneyworld.disney.go.com/attractions/hollywood-studios/twilight-zone-tower-of-terror/', lt:'Tower of Terror', hm:'Hollywood Studios — Tower of Terror library queue — Look at the shelves in the dim room. A crystal ball flanked by two smaller spheres forms a Mickey silhouette among the collected objects.', hmLink:'https://www.google.com/search?q=hidden+mickey+tower+of+terror+library+queue+crystal+ball&tbm=isch' },
   { badge:'Park history', bc:'background:#EEEDFE;color:#3C3489', title:'Hollywood Studios began as an actual working film studio', body:'Disney\'s Hollywood Studios opened on May 1, 1989, originally named Disney-MGM Studios. It was partly a real production facility where guests could watch movies being made — before fully transforming into a themed park over the following decades.', link:'https://disneyworld.disney.go.com/destinations/hollywood-studios/', lt:'Hollywood Studios', hm:'Hollywood Studios — Millennium Falcon: Smugglers Run queue — Inside the Falcon, look at the Dejarik holographic chess board. Three circular playing squares are arranged as a Mickey silhouette.', hmLink:'https://www.google.com/search?q=hidden+mickey+millennium+falcon+smugglers+run+dejarik+chess&tbm=isch' },
   { badge:'Ride fact', bc:'background:#E1F5EE;color:#085041', title:'Guardians of the Galaxy: Cosmic Rewind can spin 360 degrees', body:'Cosmic Rewind at EPCOT is one of the longest indoor roller coasters in the world, and one of the first Disney coasters whose vehicles spin to face any direction — including backward — during the ride. It opened in 2022 to enormous demand.', link:'https://disneyworld.disney.go.com/attractions/epcot/guardians-of-the-galaxy-cosmic-rewind/', lt:'Cosmic Rewind', hm:'EPCOT — Guardians queue — In the Xandar gallery exhibit area, look at circular display cases on the wall. Three overlapping lens-shaped cases in one cluster form a recognizable Mickey shape.', hmLink:'https://www.google.com/search?q=hidden+mickey+guardians+galaxy+cosmic+rewind+queue+xandar&tbm=isch' },
